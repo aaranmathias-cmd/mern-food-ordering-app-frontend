@@ -13,7 +13,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import LoadingButton from "@/components/LoadingButton";
-import { useEffect } from "react";
 
 const formSchema = z.object({
   email: z.string().optional(),
@@ -42,12 +41,11 @@ const UserProfileForm = ({
 }: Props) => {
   const form = useForm<UserFormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: currentUser,
+    defaultValues: {
+      email: currentUser.email,
+      name: currentUser.name || "",
+    },
   });
-
-  useEffect(() => {
-    form.reset(currentUser);
-  }, [currentUser, form]);
 
   return (
     <Form {...form}>
@@ -71,7 +69,6 @@ const UserProfileForm = ({
               <FormControl>
                 <Input {...field} disabled className="bg-white" />
               </FormControl>
-              <FormMessage />
             </FormItem>
           )}
         />
@@ -89,21 +86,22 @@ const UserProfileForm = ({
             </FormItem>
           )}
         />
-        <div className="flex flex-col md:flex-row gap-4">
-          <FormField
-            control={form.control}
-            name="addressLine1"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Address Line 1</FormLabel>
-                <FormControl>
-                  <Input {...field} className="bg-white" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
 
+        <FormField
+          control={form.control}
+          name="addressLine1"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Address Line 1</FormLabel>
+              <FormControl>
+                <Input {...field} className="bg-white" />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <div className="flex flex-col md:flex-row gap-4">
           <FormField
             control={form.control}
             name="city"

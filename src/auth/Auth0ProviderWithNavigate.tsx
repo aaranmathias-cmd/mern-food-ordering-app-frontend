@@ -1,9 +1,8 @@
-import { Auth0Provider } from "@auth0/auth0-react";
+import { Auth0Provider, User, type AppState } from "@auth0/auth0-react";
 import { useNavigate } from "react-router-dom";
-
 type Props = {
   children: React.ReactNode;
-};
+}
 
 const Auth0ProviderWithNavigate = ({ children }: Props) => {
 
@@ -17,7 +16,7 @@ const Auth0ProviderWithNavigate = ({ children }: Props) => {
     throw new Error("unable to initialise auth");
   }
 
-  const onRedirectCallback = ()=>{
+  const onRedirectCallback = (_appState?: AppState, _user?: User)=>{
     navigate("/auth-callback")
   }
   return (
