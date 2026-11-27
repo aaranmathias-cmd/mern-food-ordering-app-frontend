@@ -44,6 +44,9 @@ const UserProfileForm = ({
     defaultValues: {
       email: currentUser.email,
       name: currentUser.name || "",
+      addressLine1: currentUser.addressLine1 || "",
+      city: currentUser.city || "",
+      country: currentUser.country || "",
     },
   });
 

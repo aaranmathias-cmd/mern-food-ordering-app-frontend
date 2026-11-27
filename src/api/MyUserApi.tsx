@@ -8,7 +8,7 @@ type CreateUserRequest = {
     auth0Id: string;
     email: string;
 };
-
+  
 export type MyUser = {
     _id: string;
     auth0Id: string;
